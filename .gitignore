@@ -1,0 +1,11 @@
+# Abaikan semuanya (ada profil browser di sini), kecuali yang disebut di bawah.
+/*
+!/.gitignore
+!/hypr/
+!/mise/
+!/mimeapps.list
+!/xdg-terminals.list
+!/pkglist.txt
+!/omarchy/
+/omarchy/*
+!/omarchy/shell.json
