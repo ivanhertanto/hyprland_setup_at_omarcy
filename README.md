@@ -27,9 +27,16 @@ No extra plugins needed.
 | Font size (`font-size`) | 9 | 12 |
 | Background opacity (`background-opacity`) | 1 (solid) | 0.90 |
 | Blur behind the window (`background-blur`) | Off | On |
+| Blinking cursor (`cursor-style-blink`) | Off | On |
 | Cursor trail (`custom-shader`) | None | [`cursor_trail.glsl`](ghostty/shaders/cursor_trail.glsl) |
 
 The cursor trail is a small shader similar to Kitty's `cursor_trail`. It appears when the cursor jumps, not during normal typing.
+
+### Prompt: [`starship.toml`](starship.toml)
+
+- You type on its own line, with a blank line below the path.
+- The full path is shown, also inside Git repos.
+- Git status is written out with counts, for example `+ 1 staged ? 2 untracked ⇡ 1 to push`. Only the branch name is shown when everything is clean.
 
 ### Bar: [`omarchy/shell.json`](omarchy/shell.json)
 
@@ -50,42 +57,71 @@ Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Fon
 
 The full package list is in [`pkglist.txt`](pkglist.txt).
 
-## How to use
+## Install
 
-Don't overwrite your whole `~/.config`. Take only the parts you like.
+For Omarchy with Hyprland's Lua config. Starship and JetBrainsMono Nerd Font already come with Omarchy.
 
-To use the window appearance, back up your own file first, then copy this one:
+**1. Get the files**
 
 ```bash
 git clone https://github.com/ivanhertanto/hyprland_setup_at_omarcy.git
-cp ~/.config/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua.bak
-cp hyprland_setup_at_omarcy/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua
+cd hyprland_setup_at_omarcy
+```
+
+**2. Back up your current settings**
+
+```bash
+mkdir -p ~/config-backup/hypr ~/config-backup/ghostty
+cp ~/.config/hypr/looknfeel.lua ~/config-backup/hypr/
+cp ~/.config/ghostty/config ~/config-backup/ghostty/
+cp ~/.config/starship.toml ~/config-backup/
+```
+
+**3. Copy the new settings**
+
+```bash
+mkdir -p ~/.config/ghostty/shaders
+cp hypr/looknfeel.lua ~/.config/hypr/
+cp ghostty/config ~/.config/ghostty/
+cp ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
+cp starship.toml ~/.config/
+```
+
+**4. Apply them**
+
+```bash
+omarchy default terminal ghostty
+omarchy hyprland corners theme
 hyprctl reload
 hyprctl configerrors
 ```
 
-If the corners don't change, run `omarchy hyprland corners theme`, because the `sharp` and `rounded` options override the number in the file.
+`hyprctl configerrors` should print nothing. Then open a new Ghostty window with Super + Enter.
 
-To use the terminal look, copy the shader:
+These steps replace those three files completely. If you already customized them, copy only the parts you want.
 
-```bash
-mkdir -p ~/.config/ghostty/shaders
-cp hyprland_setup_at_omarcy/ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
-```
+### Optional
 
-Then add these lines to `~/.config/ghostty/config` and press Ctrl + Shift + , to reload:
-
-```
-background-opacity = 0.90
-background-blur = true
-custom-shader = ~/.config/ghostty/shaders/cursor_trail.glsl
-```
-
-Default apps can be set with Omarchy commands:
+Brave as the default browser:
 
 ```bash
 omarchy default browser brave
-omarchy default terminal ghostty
+```
+
+Extra fonts (Comic Neue comes from the AUR):
+
+```bash
+sudo pacman -S --needed ttf-hack-nerd otf-comicshanns-nerd ttf-ubuntu-nerd ttf-ubuntu-mono-nerd
+yay -S ttf-comic-neue
+```
+
+### Undo
+
+```bash
+cp ~/config-backup/hypr/looknfeel.lua ~/.config/hypr/
+cp ~/config-backup/ghostty/config ~/.config/ghostty/
+cp ~/config-backup/starship.toml ~/.config/
+hyprctl reload
 ```
 
 ## Adjusting the border

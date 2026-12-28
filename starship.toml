@@ -1,0 +1,32 @@
+add_newline = true
+command_timeout = 200
+format = "[$directory$git_branch$git_status]($style)$line_break$line_break$character"
+
+[character]
+error_symbol = "[✗](bold cyan)"
+success_symbol = "[❯](bold cyan)"
+
+[directory]
+truncation_length = 0      # 0 = tampilkan path lengkap
+truncate_to_repo = false   # di dalam repo Git juga lengkap
+repo_root_style = "bold cyan"
+repo_root_format = "[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+format = "[$branch]($style) "
+style = "italic cyan"
+
+[git_status]
+format     = '[$all_status$ahead_behind]($style)'
+style      = "cyan"
+conflicted = " ${count} conflict "
+stashed    = "* ${count} stashed "
+deleted    = "- ${count} deleted "
+renamed    = "» ${count} renamed "
+modified   = " ${count} modified "
+staged     = "+ ${count} staged "
+untracked  = "? ${count} untracked "
+ahead      = "⇡ ${count} to push "
+behind     = "⇣ ${count} to pull "
+diverged   = "⇕ ${ahead_count} to push, ${behind_count} to pull "
+up_to_date = ""

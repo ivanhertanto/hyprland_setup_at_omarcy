@@ -27,9 +27,16 @@ Tidak perlu plugin tambahan.
 | Ukuran font (`font-size`) | 9 | 12 |
 | Kepekatan latar (`background-opacity`) | 1 (solid) | 0.90 |
 | Blur di belakang window (`background-blur`) | Mati | Menyala |
+| Kursor berkedip (`cursor-style-blink`) | Mati | Menyala |
 | Jejak kursor (`custom-shader`) | Tidak ada | [`cursor_trail.glsl`](ghostty/shaders/cursor_trail.glsl) |
 
 Jejak kursornya memakai shader kecil, mirip `cursor_trail` di Kitty. Jejak muncul saat kursor melompat, bukan saat mengetik biasa.
+
+### Prompt: [`starship.toml`](starship.toml)
+
+- Tempat mengetik ada di baris sendiri, dengan satu baris kosong di bawah path.
+- Path ditampilkan lengkap, juga di dalam repo Git.
+- Status Git ditulis dengan kata dan jumlahnya, misalnya `+ 1 staged ? 2 untracked ⇡ 1 to push`. Kalau semuanya bersih, hanya nama branch yang tampil.
 
 ### Bar: [`omarchy/shell.json`](omarchy/shell.json)
 
@@ -50,42 +57,71 @@ Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Fon
 
 Daftar lengkap paket ada di [`pkglist.txt`](pkglist.txt).
 
-## Cara memakai
+## Cara install
 
-Jangan menimpa seluruh `~/.config`. Ambil bagian yang Anda suka saja.
+Untuk Omarchy dengan config Hyprland format Lua. Starship dan JetBrainsMono Nerd Font sudah termasuk di Omarchy.
 
-Untuk memakai tampilan window-nya, cadangkan file Anda dulu, lalu salin:
+**1. Ambil file-nya**
 
 ```bash
 git clone https://github.com/ivanhertanto/hyprland_setup_at_omarcy.git
-cp ~/.config/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua.bak
-cp hyprland_setup_at_omarcy/hypr/looknfeel.lua ~/.config/hypr/looknfeel.lua
+cd hyprland_setup_at_omarcy
+```
+
+**2. Cadangkan setting Anda yang sekarang**
+
+```bash
+mkdir -p ~/config-backup/hypr ~/config-backup/ghostty
+cp ~/.config/hypr/looknfeel.lua ~/config-backup/hypr/
+cp ~/.config/ghostty/config ~/config-backup/ghostty/
+cp ~/.config/starship.toml ~/config-backup/
+```
+
+**3. Salin setting yang baru**
+
+```bash
+mkdir -p ~/.config/ghostty/shaders
+cp hypr/looknfeel.lua ~/.config/hypr/
+cp ghostty/config ~/.config/ghostty/
+cp ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
+cp starship.toml ~/.config/
+```
+
+**4. Terapkan**
+
+```bash
+omarchy default terminal ghostty
+omarchy hyprland corners theme
 hyprctl reload
 hyprctl configerrors
 ```
 
-Kalau sudutnya tidak berubah, jalankan `omarchy hyprland corners theme`, karena pilihan `sharp` dan `rounded` menimpa angka di file.
+`hyprctl configerrors` seharusnya tidak menampilkan apa-apa. Setelah itu, buka jendela Ghostty baru dengan Super + Enter.
 
-Untuk memakai tampilan terminalnya, salin shader-nya:
+Langkah ini mengganti ketiga file itu sepenuhnya. Kalau Anda sudah pernah mengubahnya, salin bagian yang Anda perlukan saja.
 
-```bash
-mkdir -p ~/.config/ghostty/shaders
-cp hyprland_setup_at_omarcy/ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
-```
+### Opsional
 
-Lalu tambahkan baris ini di `~/.config/ghostty/config` dan tekan Ctrl + Shift + , untuk memuat ulang:
-
-```
-background-opacity = 0.90
-background-blur = true
-custom-shader = ~/.config/ghostty/shaders/cursor_trail.glsl
-```
-
-Aplikasi default bisa diatur dengan perintah Omarchy:
+Brave sebagai browser default:
 
 ```bash
 omarchy default browser brave
-omarchy default terminal ghostty
+```
+
+Font tambahan (Comic Neue berasal dari AUR):
+
+```bash
+sudo pacman -S --needed ttf-hack-nerd otf-comicshanns-nerd ttf-ubuntu-nerd ttf-ubuntu-mono-nerd
+yay -S ttf-comic-neue
+```
+
+### Mengembalikan
+
+```bash
+cp ~/config-backup/hypr/looknfeel.lua ~/.config/hypr/
+cp ~/config-backup/ghostty/config ~/.config/ghostty/
+cp ~/config-backup/starship.toml ~/.config/
+hyprctl reload
 ```
 
 ## Menyesuaikan border
