@@ -1,5 +1,7 @@
 # Hyprland Setup di Omarchy
 
+**Bahasa Indonesia** | [English](README.en.md)
+
 Setting pribadi untuk [Omarchy](https://omarchy.org) dengan Hyprland. Isinya sebagian besar masih bawaan Omarchy; yang diubah hanya yang tercantum di bawah.
 
 Dibuat di Omarchy 4.6.3 dan Hyprland 0.57.2. Config Hyprland di sini memakai format Lua (`.lua`), bukan `hyprland.conf`.
