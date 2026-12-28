@@ -1,6 +1,7 @@
 # Abaikan semuanya (ada profil browser di sini), kecuali yang disebut di bawah.
 /*
 !/.gitignore
+!/README.md
 !/hypr/
 !/mise/
 !/mimeapps.list
