@@ -35,6 +35,7 @@ The cursor trail is a small shader similar to Kitty's `cursor_trail`. It appears
 ### Prompt: [`starship.toml`](starship.toml)
 
 - You type on its own line, with a blank line below the path.
+- A blank line separates each command from the next prompt, but not at the top of the window ([`bash/prompt-gap.sh`](bash/prompt-gap.sh)).
 - The full path is shown, also inside Git repos.
 - Git status is written out with counts, for example `+ 1 staged ? 2 untracked ⇡ 1 to push`. Only the branch name is shown when everything is clean.
 
@@ -75,6 +76,7 @@ mkdir -p ~/config-backup/hypr ~/config-backup/ghostty
 cp ~/.config/hypr/looknfeel.lua ~/config-backup/hypr/
 cp ~/.config/ghostty/config ~/config-backup/ghostty/
 cp ~/.config/starship.toml ~/config-backup/
+cp ~/.bashrc ~/config-backup/bashrc
 ```
 
 **3. Copy the new settings**
@@ -85,6 +87,9 @@ cp hypr/looknfeel.lua ~/.config/hypr/
 cp ghostty/config ~/.config/ghostty/
 cp ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
 cp starship.toml ~/.config/
+mkdir -p ~/.config/bash
+cp bash/prompt-gap.sh ~/.config/bash/
+grep -qxF 'source ~/.config/bash/prompt-gap.sh' ~/.bashrc || echo 'source ~/.config/bash/prompt-gap.sh' >> ~/.bashrc
 ```
 
 **4. Apply them**
@@ -98,7 +103,7 @@ hyprctl configerrors
 
 `hyprctl configerrors` should print nothing. Then open a new Ghostty window with Super + Enter.
 
-These steps replace those three files completely. If you already customized them, copy only the parts you want.
+These steps replace the Hyprland, Ghostty, and Starship files completely, and add one line to `~/.bashrc`. If you already customized them, copy only the parts you want.
 
 ### Optional
 
@@ -121,6 +126,7 @@ yay -S ttf-comic-neue
 cp ~/config-backup/hypr/looknfeel.lua ~/.config/hypr/
 cp ~/config-backup/ghostty/config ~/.config/ghostty/
 cp ~/config-backup/starship.toml ~/.config/
+cp ~/config-backup/bashrc ~/.bashrc
 hyprctl reload
 ```
 

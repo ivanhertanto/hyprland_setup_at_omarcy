@@ -35,6 +35,7 @@ Jejak kursornya memakai shader kecil, mirip `cursor_trail` di Kitty. Jejak muncu
 ### Prompt: [`starship.toml`](starship.toml)
 
 - Tempat mengetik ada di baris sendiri, dengan satu baris kosong di bawah path.
+- Ada satu baris kosong antara hasil perintah dan prompt berikutnya, tapi tidak di baris paling atas jendela ([`bash/prompt-gap.sh`](bash/prompt-gap.sh)).
 - Path ditampilkan lengkap, juga di dalam repo Git.
 - Status Git ditulis dengan kata dan jumlahnya, misalnya `+ 1 staged ? 2 untracked ⇡ 1 to push`. Kalau semuanya bersih, hanya nama branch yang tampil.
 
@@ -75,6 +76,7 @@ mkdir -p ~/config-backup/hypr ~/config-backup/ghostty
 cp ~/.config/hypr/looknfeel.lua ~/config-backup/hypr/
 cp ~/.config/ghostty/config ~/config-backup/ghostty/
 cp ~/.config/starship.toml ~/config-backup/
+cp ~/.bashrc ~/config-backup/bashrc
 ```
 
 **3. Salin setting yang baru**
@@ -85,6 +87,9 @@ cp hypr/looknfeel.lua ~/.config/hypr/
 cp ghostty/config ~/.config/ghostty/
 cp ghostty/shaders/cursor_trail.glsl ~/.config/ghostty/shaders/
 cp starship.toml ~/.config/
+mkdir -p ~/.config/bash
+cp bash/prompt-gap.sh ~/.config/bash/
+grep -qxF 'source ~/.config/bash/prompt-gap.sh' ~/.bashrc || echo 'source ~/.config/bash/prompt-gap.sh' >> ~/.bashrc
 ```
 
 **4. Terapkan**
@@ -98,7 +103,7 @@ hyprctl configerrors
 
 `hyprctl configerrors` seharusnya tidak menampilkan apa-apa. Setelah itu, buka jendela Ghostty baru dengan Super + Enter.
 
-Langkah ini mengganti ketiga file itu sepenuhnya. Kalau Anda sudah pernah mengubahnya, salin bagian yang Anda perlukan saja.
+Langkah ini mengganti file Hyprland, Ghostty, dan Starship sepenuhnya, dan menambahkan satu baris ke `~/.bashrc`. Kalau Anda sudah pernah mengubahnya, salin bagian yang Anda perlukan saja.
 
 ### Opsional
 
@@ -121,6 +126,7 @@ yay -S ttf-comic-neue
 cp ~/config-backup/hypr/looknfeel.lua ~/.config/hypr/
 cp ~/config-backup/ghostty/config ~/.config/ghostty/
 cp ~/config-backup/starship.toml ~/.config/
+cp ~/config-backup/bashrc ~/.bashrc
 hyprctl reload
 ```
 

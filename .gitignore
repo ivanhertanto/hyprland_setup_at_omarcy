@@ -6,6 +6,9 @@
 !/hypr/
 !/ghostty/
 !/starship.toml
+!/bash/
+/bash/*
+!/bash/prompt-gap.sh
 !/mise/
 !/mimeapps.list
 !/xdg-terminals.list
