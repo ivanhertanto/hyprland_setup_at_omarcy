@@ -32,6 +32,12 @@
 hl.config({
   decoration = {
     rounding = 10,
+
+    -- Izinkan blur di belakang window yang memintanya, seperti Ghostty
+    -- (background-blur). Dock glassy Omarchy mengatur kekuatannya.
+    blur = {
+      enabled = true,
+    },
   },
 })
 
