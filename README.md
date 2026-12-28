@@ -1,48 +1,48 @@
-# Hyprland Setup di Omarchy
+# Hyprland Setup on Omarchy
 
-**Bahasa Indonesia** | [English](README.en.md)
+**English** | [Bahasa Indonesia](README.id.md)
 
-Setting pribadi untuk [Omarchy](https://omarchy.org) dengan Hyprland. Isinya sebagian besar masih bawaan Omarchy; yang diubah hanya yang tercantum di bawah.
+My personal settings for [Omarchy](https://omarchy.org) with Hyprland. Most of this is still the Omarchy default; only the items listed below were changed.
 
-Dibuat di Omarchy 4.6.3 dan Hyprland 0.57.2. Config Hyprland di sini memakai format Lua (`.lua`), bukan `hyprland.conf`.
+Made on Omarchy 4.6.3 and Hyprland 0.57.2. The Hyprland config here uses the Lua format (`.lua`), not `hyprland.conf`.
 
-## Yang diubah
+## What changed
 
-### Tampilan window: [`hypr/looknfeel.lua`](hypr/looknfeel.lua)
+### Window appearance: [`hypr/looknfeel.lua`](hypr/looknfeel.lua)
 
-| Setting | Bawaan | Di sini |
+| Setting | Default | Here |
 |---|---|---|
-| Sudut window (`rounding`) | 0 (siku) | 10 |
-| Ketebalan border (`border_size`) | 2 | 3 |
-| Warna border window aktif | Mengikuti tema | Gradasi pelangi |
-| Animasi border (`borderangle`) | Mati | Berputar terus, sekitar 5 detik per putaran |
+| Window corners (`rounding`) | 0 (square) | 10 |
+| Border thickness (`border_size`) | 2 | 3 |
+| Active window border color | Follows the theme | Rainbow gradient |
+| Border animation (`borderangle`) | Off | Rotates continuously, about 5 seconds per turn |
 
-Tidak perlu plugin tambahan.
+No extra plugins needed.
 
 ### Bar: [`omarchy/shell.json`](omarchy/shell.json)
 
-- Latar bar dibuat solid (`opaque`).
-- Jam dunia: Jakarta, Los Angeles, New York, London, Dubai.
+- Solid bar background (`opaque`).
+- World clock: Jakarta, Los Angeles, New York, London, Dubai.
 
-### Aplikasi default
+### Default apps
 
-| Kebutuhan | Aplikasi | File |
+| Purpose | App | File |
 |---|---|---|
 | Browser | Brave | [`mimeapps.list`](mimeapps.list) |
 | Terminal | Ghostty | [`xdg-terminals.list`](xdg-terminals.list) |
-| Node.js | LTS, lewat mise | [`mise/config.toml`](mise/config.toml) |
+| Node.js | LTS, through mise | [`mise/config.toml`](mise/config.toml) |
 
-### Font tambahan
+### Extra fonts
 
-Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Font, dan Comic Neue. Font sistem tetap JetBrainsMono Nerd Font.
+Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Font, and Comic Neue. The system font is still JetBrainsMono Nerd Font.
 
-Daftar lengkap paket ada di [`pkglist.txt`](pkglist.txt).
+The full package list is in [`pkglist.txt`](pkglist.txt).
 
-## Cara memakai
+## How to use
 
-Jangan menimpa seluruh `~/.config`. Ambil bagian yang Anda suka saja.
+Don't overwrite your whole `~/.config`. Take only the parts you like.
 
-Untuk memakai tampilan window-nya, cadangkan file Anda dulu, lalu salin:
+To use the window appearance, back up your own file first, then copy this one:
 
 ```bash
 git clone https://github.com/ivanhertanto/hyprland_setup_at_omarcy.git
@@ -52,23 +52,23 @@ hyprctl reload
 hyprctl configerrors
 ```
 
-Kalau sudutnya tidak berubah, jalankan `omarchy hyprland corners theme`, karena pilihan `sharp` dan `rounded` menimpa angka di file.
+If the corners don't change, run `omarchy hyprland corners theme`, because the `sharp` and `rounded` options override the number in the file.
 
-Aplikasi default bisa diatur dengan perintah Omarchy:
+Default apps can be set with Omarchy commands:
 
 ```bash
 omarchy default browser brave
 omarchy default terminal ghostty
 ```
 
-## Menyesuaikan border
+## Adjusting the border
 
-Semuanya ada di `hypr/looknfeel.lua`:
+Everything is in `hypr/looknfeel.lua` (the comments in that file are in Indonesian):
 
-- **Kecepatan putaran:** ubah `speed`. Makin besar makin lambat.
-- **Pelangi diam:** beri `-- ` di depan baris `hl.animation`.
-- **Kembali ke warna tema:** hapus blok "Border pelangi" dan baris `hl.animation`.
+- **Rotation speed:** change `speed`. Higher is slower.
+- **Static rainbow:** put `-- ` in front of the `hl.animation` line.
+- **Back to the theme color:** delete the "Border pelangi" (rainbow border) block and the `hl.animation` line.
 
-## Catatan
+## Note
 
-`.gitignore` mengabaikan semua isi `~/.config` kecuali file yang disebut, karena folder itu juga berisi profil browser.
+`.gitignore` ignores everything in `~/.config` except the files it names, because that folder also holds browser profiles.
