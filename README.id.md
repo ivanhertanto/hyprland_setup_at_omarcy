@@ -43,6 +43,7 @@ Jejak kursornya memakai shader kecil, mirip `cursor_trail` di Kitty. Jejak muncu
 
 - Latar bar dibuat solid (`opaque`).
 - Jam dunia: Jakarta, Los Angeles, New York, London, Dubai.
+- Penggunaan CPU, RAM, dan GPU serta suhu CPU dan GPU di kiri, lewat plugin pihak ketiga [OmaStats](https://github.com/crmne/omastats).
 
 ### Aplikasi default
 
@@ -118,6 +119,19 @@ Font tambahan (Comic Neue berasal dari AUR):
 ```bash
 sudo pacman -S --needed ttf-hack-nerd otf-comicshanns-nerd ttf-ubuntu-nerd ttf-ubuntu-mono-nerd
 yay -S ttf-comic-neue
+```
+
+Monitor sistem di bar (plugin pihak ketiga yang menjalankan programnya sendiri di latar belakang). Baris terakhir mematikan pencarian IP publiknya:
+
+```bash
+omarchy plugin add https://github.com/crmne/omastats.git --yes
+omarchy plugin enable crmne.omastats --section left
+omarchy bar set crmne.omastats modules "cpu,memory,gpu,sensors"
+omarchy bar set crmne.omastats barSensors "cpu,gpu"
+omarchy bar set crmne.omastats cpuStyle text
+omarchy bar set crmne.omastats memoryStyle text
+omarchy bar set crmne.omastats gpuStyle text
+omarchy bar set crmne.omastats publicIp false --json
 ```
 
 ### Mengembalikan

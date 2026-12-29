@@ -43,6 +43,7 @@ The cursor trail is a small shader similar to Kitty's `cursor_trail`. It appears
 
 - Solid bar background (`opaque`).
 - World clock: Jakarta, Los Angeles, New York, London, Dubai.
+- CPU, RAM, and GPU usage plus CPU and GPU temperature on the left, shown by the third-party plugin [OmaStats](https://github.com/crmne/omastats).
 
 ### Default apps
 
@@ -118,6 +119,19 @@ Extra fonts (Comic Neue comes from the AUR):
 ```bash
 sudo pacman -S --needed ttf-hack-nerd otf-comicshanns-nerd ttf-ubuntu-nerd ttf-ubuntu-mono-nerd
 yay -S ttf-comic-neue
+```
+
+System monitor on the bar (a third-party plugin that runs its own background program). The last line turns off its public IP lookup:
+
+```bash
+omarchy plugin add https://github.com/crmne/omastats.git --yes
+omarchy plugin enable crmne.omastats --section left
+omarchy bar set crmne.omastats modules "cpu,memory,gpu,sensors"
+omarchy bar set crmne.omastats barSensors "cpu,gpu"
+omarchy bar set crmne.omastats cpuStyle text
+omarchy bar set crmne.omastats memoryStyle text
+omarchy bar set crmne.omastats gpuStyle text
+omarchy bar set crmne.omastats publicIp false --json
 ```
 
 ### Undo

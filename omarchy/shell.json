@@ -54,6 +54,15 @@
         },
         {
           "id": "omarchy.workspaces"
+        },
+        {
+          "id": "crmne.omastats",
+          "modules": "cpu,memory,gpu,sensors",
+          "barSensors": "cpu,gpu",
+          "publicIp": false,
+          "cpuStyle": "text",
+          "memoryStyle": "text",
+          "gpuStyle": "text"
         }
       ],
       "right": [
