@@ -43,7 +43,7 @@ The cursor trail is a small shader similar to Kitty's `cursor_trail`. It appears
 
 - Solid bar background (`opaque`).
 - World clock: Jakarta, Los Angeles, New York, London, Dubai.
-- CPU, RAM, and GPU usage plus CPU and GPU temperature on the left, shown by the third-party plugin [OmaStats](https://github.com/crmne/omastats).
+- CPU, GPU, and RAM usage plus CPU and GPU temperature on the left, shown by the third-party plugin [OmaStats](https://github.com/crmne/omastats).
 
 ### Default apps
 
@@ -59,7 +59,41 @@ Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Fon
 
 The full package list is in [`pkglist.txt`](pkglist.txt).
 
-## Install
+## Install on a fresh Omarchy
+
+### With an AI agent
+
+Give your agent (Claude Code, Codex, and others) this message:
+
+```text
+Install the Omarchy setup from https://github.com/ivanhertanto/hyprland_setup_at_omarcy on this computer. Follow AI_INSTALL.md in that repo, and ask me which extras I want.
+```
+
+The guide it follows is [`AI_INSTALL.md`](AI_INSTALL.md).
+
+### By yourself
+
+```bash
+git clone https://github.com/ivanhertanto/hyprland_setup_at_omarcy.git
+cd hyprland_setup_at_omarcy
+./install.sh
+```
+
+This installs the window look, the terminal look, and the prompt, and makes Ghostty the default terminal. Your old files are backed up first.
+
+| Option | Adds |
+|---|---|
+| `--bar` | CPU, GPU, and RAM on the bar |
+| `--fonts` | Extra fonts |
+| `--brave` | Brave as the default browser |
+| `--node` | Node.js LTS through mise |
+| `--all` | All of the above |
+| `--dry-run` | Only shows what would happen |
+| `--undo` | Puts the old files back |
+
+For everything at once: `./install.sh --all`
+
+## Install by hand
 
 For Omarchy with Hyprland's Lua config. Starship and JetBrainsMono Nerd Font already come with Omarchy.
 
@@ -126,7 +160,7 @@ System monitor on the bar (a third-party plugin that runs its own background pro
 ```bash
 omarchy plugin add https://github.com/crmne/omastats.git --yes
 omarchy plugin enable crmne.omastats --section left
-omarchy bar set crmne.omastats modules "cpu,memory,gpu,sensors"
+omarchy bar set crmne.omastats modules "cpu,gpu,memory,sensors"
 omarchy bar set crmne.omastats barSensors "cpu,gpu"
 omarchy bar set crmne.omastats cpuStyle text
 omarchy bar set crmne.omastats memoryStyle text

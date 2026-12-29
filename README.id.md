@@ -43,7 +43,7 @@ Jejak kursornya memakai shader kecil, mirip `cursor_trail` di Kitty. Jejak muncu
 
 - Latar bar dibuat solid (`opaque`).
 - Jam dunia: Jakarta, Los Angeles, New York, London, Dubai.
-- Penggunaan CPU, RAM, dan GPU serta suhu CPU dan GPU di kiri, lewat plugin pihak ketiga [OmaStats](https://github.com/crmne/omastats).
+- Penggunaan CPU, GPU, dan RAM serta suhu CPU dan GPU di kiri, lewat plugin pihak ketiga [OmaStats](https://github.com/crmne/omastats).
 
 ### Aplikasi default
 
@@ -59,7 +59,41 @@ Hack Nerd Font, ComicShannsMono Nerd Font, Ubuntu Nerd Font, UbuntuMono Nerd Fon
 
 Daftar lengkap paket ada di [`pkglist.txt`](pkglist.txt).
 
-## Cara install
+## Install di Omarchy yang baru
+
+### Lewat AI
+
+Kirim pesan ini ke AI Anda (Claude Code, Codex, dan lainnya):
+
+```text
+Pasang setup Omarchy dari https://github.com/ivanhertanto/hyprland_setup_at_omarcy di komputer ini. Ikuti AI_INSTALL.md di repo itu, dan tanyakan tambahan mana yang saya mau.
+```
+
+Panduan yang diikutinya ada di [`AI_INSTALL.md`](AI_INSTALL.md).
+
+### Sendiri
+
+```bash
+git clone https://github.com/ivanhertanto/hyprland_setup_at_omarcy.git
+cd hyprland_setup_at_omarcy
+./install.sh
+```
+
+Ini memasang tampilan window, tampilan terminal, dan prompt, serta menjadikan Ghostty terminal default. File lama Anda dicadangkan dulu.
+
+| Opsi | Tambahannya |
+|---|---|
+| `--bar` | CPU, GPU, dan RAM di bar |
+| `--fonts` | Font tambahan |
+| `--brave` | Brave sebagai browser default |
+| `--node` | Node.js LTS lewat mise |
+| `--all` | Semua di atas |
+| `--dry-run` | Hanya menampilkan apa yang akan dilakukan |
+| `--undo` | Mengembalikan file lama |
+
+Untuk memasang semuanya sekaligus: `./install.sh --all`
+
+## Install manual
 
 Untuk Omarchy dengan config Hyprland format Lua. Starship dan JetBrainsMono Nerd Font sudah termasuk di Omarchy.
 
@@ -126,7 +160,7 @@ Monitor sistem di bar (plugin pihak ketiga yang menjalankan programnya sendiri d
 ```bash
 omarchy plugin add https://github.com/crmne/omastats.git --yes
 omarchy plugin enable crmne.omastats --section left
-omarchy bar set crmne.omastats modules "cpu,memory,gpu,sensors"
+omarchy bar set crmne.omastats modules "cpu,gpu,memory,sensors"
 omarchy bar set crmne.omastats barSensors "cpu,gpu"
 omarchy bar set crmne.omastats cpuStyle text
 omarchy bar set crmne.omastats memoryStyle text

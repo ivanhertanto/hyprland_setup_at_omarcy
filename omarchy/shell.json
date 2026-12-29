@@ -57,7 +57,7 @@
         },
         {
           "id": "crmne.omastats",
-          "modules": "cpu,memory,gpu,sensors",
+          "modules": "cpu,gpu,memory,sensors",
           "barSensors": "cpu,gpu",
           "publicIp": false,
           "cpuStyle": "text",
